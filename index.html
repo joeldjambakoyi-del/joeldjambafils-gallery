@@ -43,6 +43,74 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="config.js"></script>
 <script defer src="app.js"></script>
+
+<style>
+/* Titre d'accueil plus compact */
+#accueil .hero-copy h1{
+ font-size:clamp(2rem,6vw,4.2rem)!important;
+ line-height:1.08!important;
+ max-width:850px;
+ margin-top:12px;
+ margin-bottom:18px;
+}
+#accueil .hero-copy h1 em{
+ font-size:.82em;
+}
+#accueil .hero-intro{
+ max-width:650px;
+}
+
+/* Bouton musical flottant, tout à gauche */
+#musicControl{
+ position:fixed!important;
+ left:16px!important;
+ right:auto!important;
+ bottom:22px!important;
+ z-index:99999;
+ width:46px;
+ height:46px;
+ border:2px solid rgba(255,255,255,.85);
+ border-radius:50%;
+ background:linear-gradient(135deg,#7455ff,#e64b9b);
+ color:#fff;
+ font-size:23px;
+ font-weight:800;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ box-shadow:0 5px 22px rgba(0,0,0,.35);
+ transition:transform .2s,box-shadow .2s;
+ -webkit-tap-highlight-color:transparent;
+}
+#musicControl:active{
+ transform:scale(.9);
+}
+#musicControl.is-playing{
+ background:linear-gradient(135deg,#00b894,#087fba);
+ box-shadow:0 0 18px rgba(0,220,180,.45);
+}
+
+@media(max-width:600px){
+ #accueil .hero-copy h1{
+  font-size:clamp(2rem,8vw,2.6rem)!important;
+  line-height:1.12!important;
+  margin-top:10px;
+  margin-bottom:16px;
+ }
+ #accueil .hero-copy h1 em{
+  font-size:.85em;
+ }
+ #musicControl{
+  left:16px!important;
+  right:auto!important;
+  bottom:18px!important;
+  width:43px;
+  height:43px;
+  font-size:21px;
+ }
+}
+</style>
 </head>
 
 <body>
@@ -82,14 +150,21 @@
   <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/file_000000006d04820eacadd4d106de7003.png')"></div>
   <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/file_000000003154820eba15633591f33b9a.jpg')"></div>
  </div>
+
  <div class="hero-overlay"></div>
 
  <div class="hero-copy">
   <p class="eyebrow">FUTUR ARCHITECTE · ÉTUDIANT À L'ISAU</p>
-  <h1>MR. JOËL DJAMBA FILS.<br><em>Une vision pour l'architecture.</em></h1>
+
+  <h1>
+   MR. JOËL DJAMBA FILS.<br>
+   <em>Une vision pour l'architecture.</em>
+  </h1>
+
   <p class="hero-intro">
    Futur architecte, étudiant à l'Institut supérieur d'architecture et d'urbanisme de Kinshasa depuis le 26 octobre 2026. Passionné par la conception des espaces, je construis mon parcours avec discipline, créativité et détermination.
   </p>
+
   <a class="primary-link" href="#galerie">Découvrir mon univers <span>↗</span></a>
  </div>
 
@@ -139,6 +214,7 @@
    <p class="eyebrow">DÉCOUVRIR</p>
    <h2>La galerie</h2>
   </div>
+
   <div class="filters">
    <button class="filter active" data-filter="all">Tout</button>
    <button class="filter" data-filter="image">Photos</button>
@@ -160,6 +236,7 @@
   </div>
   <p>Les souvenirs sont organisés par année pour retrouver facilement chaque période.</p>
  </div>
+
  <div id="archiveList" class="archive-list">
   <p class="muted">Les années apparaîtront ici.</p>
  </div>
@@ -220,44 +297,6 @@
  title="1 clic : pause/reprise · 2 clics : précédent · 3 clics : suivant">
  <span id="musicSymbol">♫</span>
 </button>
-
-<style>
-#musicControl{
- position:fixed;
- right:205px;
- bottom:22px;
- z-index:99999;
- width:46px;
- height:46px;
- border:2px solid rgba(255,255,255,.85);
- border-radius:50%;
- background:linear-gradient(135deg,#7455ff,#e64b9b);
- color:#fff;
- font-size:23px;
- font-weight:800;
- display:flex;
- align-items:center;
- justify-content:center;
- cursor:pointer;
- box-shadow:0 5px 22px rgba(0,0,0,.35);
- transition:transform .2s,box-shadow .2s;
- -webkit-tap-highlight-color:transparent;
-}
-#musicControl:active{transform:scale(.9)}
-#musicControl.is-playing{
- background:linear-gradient(135deg,#00b894,#087fba);
- box-shadow:0 0 18px rgba(0,220,180,.45);
-}
-@media(max-width:600px){
- #musicControl{
-  right:88px;
-  bottom:18px;
-  width:43px;
-  height:43px;
-  font-size:21px;
- }
-}
-</style>
 
 <script>
 (() => {
@@ -356,6 +395,7 @@
   <p class="eyebrow">ESPACE PRIVÉ</p>
   <h2>Administration</h2>
   <p class="muted">Connecte-toi avec un compte administrateur autorisé.</p>
+
   <form id="loginForm">
    <label>Adresse e-mail<input id="email" type="email" autocomplete="username" required placeholder="nom@exemple.com"></label>
    <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required placeholder="Mot de passe"></label>
@@ -371,6 +411,7 @@
    <p class="eyebrow">ESPACE PRIVÉ</p>
    <h2>Gestion de la galerie</h2>
   </div>
+
   <div class="admin-actions">
    <button id="logoutBtn" class="quiet-button">Déconnexion</button>
    <button id="adminClose" class="icon-button">×</button>
@@ -380,17 +421,22 @@
  <div class="admin-content">
   <section class="upload-card">
    <h3>Ajouter un média</h3>
+
    <form id="uploadForm">
     <label>Fichier photo ou vidéo<input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required></label>
+
     <div class="form-two">
      <label>Titre<input id="mediaTitle" maxlength="180" required></label>
      <label>Catégorie<input id="mediaCategory" maxlength="80" placeholder="Études, famille…"></label>
     </div>
+
     <label>Description<textarea id="mediaDescription" rows="3" maxlength="2000"></textarea></label>
+
     <div class="form-two">
      <label>Lieu<input id="mediaLocation" maxlength="160"></label>
      <label>Date de prise de vue<input id="takenAt" type="date"></label>
     </div>
+
     <label>Texte alternatif<input id="mediaAlt" maxlength="250" placeholder="Décris précisément l'image"></label>
     <label class="check-row"><input id="featured" type="checkbox"> Mettre en vedette</label>
     <button class="primary-button">Téléverser et publier</button>
@@ -419,5 +465,5 @@
 <div id="toast" class="toast" role="status"></div>
 
 </body>
- </html>
+   </html>
  
