@@ -212,25 +212,24 @@
  <span>✆</span><b>WhatsApp</b>
 </a>
 
-<!-- Lecteur musical : un seul bouton pour les cinq chansons -->
 <audio id="siteMusic" preload="none"></audio>
 
 <button id="musicControl" type="button"
  aria-label="Lancer la musique"
  aria-pressed="false"
- title="Musique : 1 clic pause/reprise, 2 clics précédent, 3 clics suivant">
+ title="1 clic : pause/reprise · 2 clics : précédent · 3 clics : suivant">
  <span id="musicSymbol">♫</span>
 </button>
 
 <style>
 #musicControl{
  position:fixed;
- right:155px;
+ right:205px;
  bottom:22px;
  z-index:99999;
- width:48px;
- height:48px;
- border:2px solid rgba(255,255,255,.8);
+ width:46px;
+ height:46px;
+ border:2px solid rgba(255,255,255,.85);
  border-radius:50%;
  background:linear-gradient(135deg,#7455ff,#e64b9b);
  color:#fff;
@@ -251,7 +250,7 @@
 }
 @media(max-width:600px){
  #musicControl{
-  right:78px;
+  right:88px;
   bottom:18px;
   width:43px;
   height:43px;
@@ -324,7 +323,6 @@
 
  button.addEventListener("click", () => {
   clickCount++;
-
   clearTimeout(clickTimer);
 
   clickTimer = setTimeout(() => {
@@ -342,11 +340,7 @@
 
  audio.addEventListener("play", () => updateButton(true));
  audio.addEventListener("pause", () => updateButton(false));
-
- audio.addEventListener("ended", () => {
-  nextSong();
- });
-
+ audio.addEventListener("ended", nextSong);
 })();
 </script>
 
@@ -426,4 +420,4 @@
 
 </body>
  </html>
-   
+ 
