@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://joeldjambakoyi-del.github.io/joeldjambafils-gallery/</loc>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/Screenshot_20260505-171908.jpg</image:loc>
+      <image:caption>Joël Djamba Fils avant la dissertation dans le Sankuru</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/Joël%20.png</image:loc>
+      <image:caption>Joël Djamba Fils visitant le village d'Ekondéwango</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/IMG_20261112_064114_505.jpg</image:loc>
+      <image:caption>Arrivée de Joël Djamba Fils à l'ISAU à Kinshasa</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/IMG_20261030_170259_258.jpg</image:loc>
+      <image:caption>Joël Djamba Fils en visite chez son grand frère</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/1768129793412.jpg</image:loc>
+      <image:caption>Photo d'archive de Joël Djamba Fils</image:caption>
+    </image:image>
   </url>
 </urlset>
