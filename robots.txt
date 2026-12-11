@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joeldjambafils-cloud.github.io/joeldjambafils-gallery/sitemap.xml
