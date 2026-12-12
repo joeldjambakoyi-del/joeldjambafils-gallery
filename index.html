@@ -45,7 +45,6 @@
 <script defer src="app.js"></script>
 
 <style>
-/* Titre d'accueil plus compact */
 #accueil .hero-copy h1{
  font-size:clamp(2rem,6vw,4.2rem)!important;
  line-height:1.08!important;
@@ -53,14 +52,10 @@
  margin-top:12px;
  margin-bottom:18px;
 }
-#accueil .hero-copy h1 em{
- font-size:.82em;
-}
-#accueil .hero-intro{
- max-width:650px;
-}
+#accueil .hero-copy h1 em{font-size:.82em}
+#accueil .hero-intro{max-width:650px}
 
-/* Bouton musical flottant, tout à gauche */
+/* BOUTON MUSICAL */
 #musicControl{
  position:fixed!important;
  left:16px!important;
@@ -82,13 +77,178 @@
  box-shadow:0 5px 22px rgba(0,0,0,.35);
  transition:transform .2s,box-shadow .2s;
  -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ user-select:none;
 }
-#musicControl:active{
- transform:scale(.9);
-}
+#musicControl:active{transform:scale(.9)}
 #musicControl.is-playing{
  background:linear-gradient(135deg,#00b894,#087fba);
  box-shadow:0 0 18px rgba(0,220,180,.45);
+}
+
+/* FENÊTRES MUSICALES */
+.music-modal{
+ position:fixed;
+ inset:0;
+ z-index:100000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(5,10,30,.78);
+ backdrop-filter:blur(9px);
+ -webkit-backdrop-filter:blur(9px);
+}
+.music-modal[hidden]{display:none!important}
+
+.music-card{
+ position:relative;
+ width:min(100%,390px);
+ max-height:85vh;
+ overflow-y:auto;
+ border-radius:25px;
+ padding:27px 22px 24px;
+ color:#fff;
+ text-align:center;
+ background:linear-gradient(145deg,#171d46,#4b267e 55%,#a52e83);
+ border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 22px 70px rgba(0,0,0,.5);
+ animation:musicPop .28s ease-out;
+}
+
+@keyframes musicPop{
+ from{opacity:0;transform:translateY(18px) scale(.94)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.music-close{
+ position:absolute;
+ top:13px;
+ right:15px;
+ width:34px;
+ height:34px;
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:50%;
+ background:rgba(255,255,255,.13);
+ color:white;
+ font-size:23px;
+ cursor:pointer;
+}
+
+.music-icon{
+ width:62px;
+ height:62px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:0 auto 13px;
+ border-radius:20px;
+ background:linear-gradient(135deg,#ffbd59,#ff5e9c);
+ font-size:30px;
+ box-shadow:0 7px 25px rgba(255,100,160,.25);
+}
+
+.music-card h2{
+ margin:8px 30px 7px;
+ color:#fff;
+ font-size:23px;
+ font-weight:800;
+}
+
+.music-subtitle{
+ margin:0 0 20px;
+ color:rgba(255,255,255,.78);
+ font-size:13px;
+ line-height:1.5;
+}
+
+.music-song-list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.music-song{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:13px;
+ border:1px solid rgba(255,255,255,.17);
+ border-radius:14px;
+ background:rgba(255,255,255,.10);
+ color:white;
+ text-align:left;
+ cursor:pointer;
+ transition:background .2s,transform .2s;
+}
+.music-song:active{transform:scale(.97)}
+.music-song:hover{background:rgba(255,255,255,.22)}
+
+.music-song-number{
+ width:35px;
+ height:35px;
+ flex:0 0 35px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:11px;
+ background:linear-gradient(135deg,#ffbd59,#ff5e9c);
+ color:#27133f;
+ font-weight:900;
+}
+
+.music-song-name{
+ font-size:14px;
+ font-weight:750;
+}
+
+.music-song-play{
+ margin-left:auto;
+ font-size:19px;
+ color:#ffd4eb;
+}
+
+.music-shortcuts{
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+ margin-top:19px;
+ text-align:left;
+}
+
+.music-shortcut{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ border-radius:13px;
+ background:rgba(255,255,255,.11);
+ border:1px solid rgba(255,255,255,.12);
+}
+
+.music-shortcut-key{
+ min-width:65px;
+ padding:8px 5px;
+ border-radius:10px;
+ background:linear-gradient(135deg,#ffbd59,#ff5e9c);
+ color:#28133d;
+ font-size:12px;
+ font-weight:900;
+ text-align:center;
+}
+
+.music-shortcut-text{
+ color:white;
+ font-size:13px;
+ line-height:1.4;
+}
+
+.music-footer{
+ margin-top:19px;
+ color:rgba(255,255,255,.65);
+ font-size:10px;
+ letter-spacing:1.5px;
 }
 
 @media(max-width:600px){
@@ -98,9 +258,7 @@
   margin-top:10px;
   margin-bottom:16px;
  }
- #accueil .hero-copy h1 em{
-  font-size:.85em;
- }
+ #accueil .hero-copy h1 em{font-size:.85em}
  #musicControl{
   left:16px!important;
   right:auto!important;
@@ -109,6 +267,8 @@
   height:43px;
   font-size:21px;
  }
+ .music-card{padding:25px 17px 21px}
+ .music-card h2{font-size:21px}
 }
 </style>
 </head>
@@ -150,24 +310,15 @@
   <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/file_000000006d04820eacadd4d106de7003.png')"></div>
   <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/file_000000003154820eba15633591f33b9a.jpg')"></div>
  </div>
-
  <div class="hero-overlay"></div>
-
  <div class="hero-copy">
   <p class="eyebrow">FUTUR ARCHITECTE · ÉTUDIANT À L'ISAU</p>
-
-  <h1>
-   MR. JOËL DJAMBA FILS.<br>
-   <em>Une vision pour l'architecture.</em>
-  </h1>
-
+  <h1>MR. JOËL DJAMBA FILS.<br><em>Une vision pour l'architecture.</em></h1>
   <p class="hero-intro">
    Futur architecte, étudiant à l'Institut supérieur d'architecture et d'urbanisme de Kinshasa depuis le 26 octobre 2026. Passionné par la conception des espaces, je construis mon parcours avec discipline, créativité et détermination.
   </p>
-
   <a class="primary-link" href="#galerie">Découvrir mon univers <span>↗</span></a>
  </div>
-
  <div class="hero-caption">
   <span>ARCHITECTURE · ESPACE · SOCIÉTÉ</span>
   <span>UNE VISION EN CONSTRUCTION</span>
@@ -179,26 +330,18 @@
   <img src="https://raw.githubusercontent.com/joeldjambafils-cloud/Spoken-word-/main/file_000000003154820eba15633591f33b9a.jpg" alt="Portrait de Mr. Joël Djamba Fils">
   <span class="photo-stamp">JD. / 2026</span>
  </div>
-
  <div class="about-copy">
   <p class="eyebrow">QUI SUIS-JE ?</p>
   <h2>Un futur architecte guidé par le savoir et la vision.</h2>
-
   <p>
    Je suis Joël Djamba Fils, originaire de Wembonyama, dans le territoire de Katako-Kombe, au Sankuru. Depuis le 26 octobre 2026, je poursuis mon parcours à l'Institut supérieur d'architecture et d'urbanisme (ISAU), à Kinshasa, avec l'ambition de devenir architecte.
   </p>
-
   <p>
    Pour moi, l'architecture ne se limite pas à construire des bâtiments. Elle consiste à imaginer des espaces fonctionnels, durables et humains, capables de transformer positivement le quotidien des communautés.
   </p>
-
   <div class="about-tags">
-   <span>Curiosité</span>
-   <span>Discipline</span>
-   <span>Créativité</span>
-   <span>Détermination</span>
+   <span>Curiosité</span><span>Discipline</span><span>Créativité</span><span>Détermination</span>
   </div>
-
   <a class="text-link" href="#contact">Entrer en contact ↗</a>
  </div>
 </section>
@@ -210,18 +353,13 @@
 
 <section class="gallery-section" id="galerie">
  <div class="section-heading">
-  <div>
-   <p class="eyebrow">DÉCOUVRIR</p>
-   <h2>La galerie</h2>
-  </div>
-
+  <div><p class="eyebrow">DÉCOUVRIR</p><h2>La galerie</h2></div>
   <div class="filters">
    <button class="filter active" data-filter="all">Tout</button>
    <button class="filter" data-filter="image">Photos</button>
    <button class="filter" data-filter="video">Vidéos</button>
   </div>
  </div>
-
  <div id="galleryGrid" class="gallery-grid">
   <div class="loading-state">Chargement de la galerie…</div>
  </div>
@@ -230,13 +368,9 @@
 
 <section class="archive-section" id="archives">
  <div class="archive-title">
-  <div>
-   <p class="eyebrow">RETROUVER LE TEMPS</p>
-   <h2>Les archives</h2>
-  </div>
+  <div><p class="eyebrow">RETROUVER LE TEMPS</p><h2>Les archives</h2></div>
   <p>Les souvenirs sont organisés par année pour retrouver facilement chaque période.</p>
  </div>
-
  <div id="archiveList" class="archive-list">
   <p class="muted">Les années apparaîtront ici.</p>
  </div>
@@ -247,7 +381,6 @@
   <p class="eyebrow">RETROUVEZ-MOI EN LIGNE</p>
   <h2>Un même parcours, plusieurs espaces.</h2>
  </div>
-
  <div class="platform-links">
   <a href="https://archijoeldjamba.netlify.app/" target="_blank" rel="noopener">Portfolio architecture <span>↗</span></a>
   <a href="https://joeldjambafils-cloud.github.io/joel-djamba-site-officiel/" target="_blank" rel="noopener">Site officiel <span>↗</span></a>
@@ -261,25 +394,19 @@
   <h2>Une idée, un échange, une collaboration ?</h2>
   <p>Je reste disponible pour les échanges autour des études, de l'architecture, de l'urbanisme et des projets.</p>
  </div>
-
  <div class="contact-details">
   <a href="https://wa.me/243815656974" target="_blank" rel="noopener">
-   <small>WHATSAPP</small>
-   <strong>+243 815 656 974</strong>
+   <small>WHATSAPP</small><strong>+243 815 656 974</strong>
   </a>
   <a href="mailto:joeldjambafils@gmail.com">
-   <small>EMAIL</small>
-   <strong>joeldjambafils@gmail.com</strong>
+   <small>EMAIL</small><strong>joeldjambafils@gmail.com</strong>
   </a>
  </div>
 </section>
 
 <section class="closing">
  <span class="closing-mark">JD.</span>
- <div>
-  <p class="eyebrow">MERCI DE VOTRE VISITE</p>
-  <h2>La mémoire continue.</h2>
- </div>
+ <div><p class="eyebrow">MERCI DE VOTRE VISITE</p><h2>La mémoire continue.</h2></div>
  <a href="#accueil">Retour en haut ↑</a>
 </section>
 
@@ -292,19 +419,92 @@
 <audio id="siteMusic" preload="none"></audio>
 
 <button id="musicControl" type="button"
- aria-label="Lancer la musique"
+ aria-label="Commandes musicales"
  aria-pressed="false"
- title="1 clic : pause/reprise · 2 clics : précédent · 3 clics : suivant">
+ title="1 appui : pause · 2 appuis : suivant · 3 appuis : précédent · Maintenir : choisir">
  <span id="musicSymbol">♫</span>
 </button>
+
+<!-- FENÊTRE DE SÉLECTION DES CHANSONS -->
+<div id="musicPicker" class="music-modal" hidden>
+ <section class="music-card" role="dialog" aria-modal="true" aria-labelledby="musicPickerTitle">
+  <button class="music-close" id="musicPickerClose" type="button" aria-label="Fermer">×</button>
+  <div class="music-icon">♫</div>
+  <h2 id="musicPickerTitle">Choisis ton ambiance</h2>
+  <p class="music-subtitle">Sélectionne une chanson pour lancer immédiatement la lecture.</p>
+
+  <div class="music-song-list">
+   <button class="music-song" type="button" data-song="0">
+    <span class="music-song-number">01</span>
+    <span class="music-song-name">Mr. Joël</span>
+    <span class="music-song-play">▶</span>
+   </button>
+   <button class="music-song" type="button" data-song="1">
+    <span class="music-song-number">02</span>
+    <span class="music-song-name">I never give up</span>
+    <span class="music-song-play">▶</span>
+   </button>
+   <button class="music-song" type="button" data-song="2">
+    <span class="music-song-number">03</span>
+    <span class="music-song-name">Daily war</span>
+    <span class="music-song-play">▶</span>
+   </button>
+   <button class="music-song" type="button" data-song="3">
+    <span class="music-song-number">04</span>
+    <span class="music-song-name">Earn it</span>
+    <span class="music-song-play">▶</span>
+   </button>
+   <button class="music-song" type="button" data-song="4">
+    <span class="music-song-number">05</span>
+    <span class="music-song-name">From the ground</span>
+    <span class="music-song-play">▶</span>
+   </button>
+  </div>
+  <div class="music-footer">MR. JOËL DJAMBA FILS · MUSIC PLAYER</div>
+ </section>
+</div>
+
+<!-- FENÊTRE D'EXPLICATION DES RACCOURCIS -->
+<div id="musicHelp" class="music-modal" hidden>
+ <section class="music-card" role="dialog" aria-modal="true" aria-labelledby="musicHelpTitle">
+  <button class="music-close" id="musicHelpClose" type="button" aria-label="Fermer">×</button>
+  <div class="music-icon">✨</div>
+  <h2 id="musicHelpTitle">Ton bouton magique</h2>
+  <p class="music-subtitle">Voici les commandes intégrées pour contrôler ta musique facilement.</p>
+
+  <div class="music-shortcuts">
+   <div class="music-shortcut">
+    <span class="music-shortcut-key">1 APPUI</span>
+    <span class="music-shortcut-text">Mettre en pause ou reprendre la lecture.</span>
+   </div>
+   <div class="music-shortcut">
+    <span class="music-shortcut-key">2 APPUIS</span>
+    <span class="music-shortcut-text">Passer à la chanson suivante.</span>
+   </div>
+   <div class="music-shortcut">
+    <span class="music-shortcut-key">3 APPUIS</span>
+    <span class="music-shortcut-text">Revenir à la chanson précédente.</span>
+   </div>
+   <div class="music-shortcut">
+    <span class="music-shortcut-key">2 SECONDES</span>
+    <span class="music-shortcut-text">Maintenir le bouton pour choisir une chanson.</span>
+   </div>
+  </div>
+  <div class="music-footer">SIMPLE · RAPIDE · INTUITIF</div>
+ </section>
+</div>
 
 <script>
 (() => {
  const audio = document.getElementById("siteMusic");
  const button = document.getElementById("musicControl");
  const symbol = document.getElementById("musicSymbol");
+ const picker = document.getElementById("musicPicker");
+ const help = document.getElementById("musicHelp");
+ const pickerClose = document.getElementById("musicPickerClose");
+ const helpClose = document.getElementById("musicHelpClose");
 
- if (!audio || !button || !symbol) return;
+ if (!audio || !button || !symbol || !picker || !help) return;
 
  const songs = [
   "https://raw.githubusercontent.com/joeldjambakoyi-del/joeldjambafils-gallery/main/Mister%20J%C3%B3%C3%B3h.mp3",
@@ -317,13 +517,21 @@
  let currentSong = 0;
  let clickCount = 0;
  let clickTimer = null;
- const clickDelay = 350;
+ let longPressTimer = null;
+ let longPressTriggered = false;
+ let pointerIsDown = false;
+
+ const clickDelay = 450;
+ const longPressDelay = 2000;
 
  function updateButton(playing) {
   symbol.textContent = playing ? "Ⅱ" : "♫";
   button.classList.toggle("is-playing", playing);
   button.setAttribute("aria-pressed", String(playing));
-  button.setAttribute("aria-label", playing ? "Mettre la musique en pause" : "Lire ou reprendre la musique");
+  button.setAttribute(
+   "aria-label",
+   playing ? "Mettre la musique en pause" : "Lire ou reprendre la musique"
+  );
  }
 
  async function playSong(index) {
@@ -360,7 +568,64 @@
   }
  }
 
- button.addEventListener("click", () => {
+ function openPicker() {
+  clearTimeout(clickTimer);
+  clickCount = 0;
+  picker.hidden = false;
+ }
+
+ function closePicker() {
+  picker.hidden = true;
+ }
+
+ function openHelp() {
+  help.hidden = false;
+ }
+
+ function closeHelp() {
+  help.hidden = true;
+ }
+
+ function cancelLongPress() {
+  clearTimeout(longPressTimer);
+  pointerIsDown = false;
+ }
+
+ // APPUI LONG DE DEUX SECONDES
+ button.addEventListener("pointerdown", () => {
+  pointerIsDown = true;
+  longPressTriggered = false;
+
+  clearTimeout(longPressTimer);
+
+  longPressTimer = setTimeout(() => {
+   if (!pointerIsDown) return;
+
+   longPressTriggered = true;
+   clearTimeout(clickTimer);
+   clickCount = 0;
+   openPicker();
+  }, longPressDelay);
+ });
+
+ button.addEventListener("pointerup", cancelLongPress);
+ button.addEventListener("pointerleave", cancelLongPress);
+ button.addEventListener("pointercancel", cancelLongPress);
+
+ // ÉVITER LE MENU CONTEXTUEL SUR APPUI LONG
+ button.addEventListener("contextmenu", event => {
+  event.preventDefault();
+ });
+
+ // GESTION DES AP PPUIS RAPIDES
+ button.addEventListener("click", event => {
+  if (longPressTriggered) {
+   event.preventDefault();
+   event.stopPropagation();
+   longPressTriggered = false;
+   return;
+  }
+
   clickCount++;
   clearTimeout(clickTimer);
 
@@ -368,102 +633,7 @@
    if (clickCount === 1) {
     singleClick();
    } else if (clickCount === 2) {
-    previousSong();
-   } else {
     nextSong();
-   }
-
-   clickCount = 0;
-  }, clickDelay);
- });
-
- audio.addEventListener("play", () => updateButton(true));
- audio.addEventListener("pause", () => updateButton(false));
- audio.addEventListener("ended", nextSong);
-})();
-</script>
-
-<footer>
- <span>© <span id="yearNow"></span> Mr. Joël Djamba Fils</span>
- <span>Architecture · Urbanisme · Parcours personnel</span>
-</footer>
-
-<div id="loginModal" class="modal" hidden>
- <div class="modal-backdrop" data-close="login"></div>
- <section class="modal-card">
-  <button class="modal-close" data-close="login">×</button>
-  <p class="eyebrow">ESPACE PRIVÉ</p>
-  <h2>Administration</h2>
-  <p class="muted">Connecte-toi avec un compte administrateur autorisé.</p>
-
-  <form id="loginForm">
-   <label>Adresse e-mail<input id="email" type="email" autocomplete="username" required placeholder="nom@exemple.com"></label>
-   <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required placeholder="Mot de passe"></label>
-   <button class="primary-button">Se connecter</button>
-   <p id="loginMessage" class="form-message"></p>
-  </form>
- </section>
-</div>
-
-<div id="adminPanel" class="admin-panel" hidden>
- <div class="admin-header">
-  <div>
-   <p class="eyebrow">ESPACE PRIVÉ</p>
-   <h2>Gestion de la galerie</h2>
-  </div>
-
-  <div class="admin-actions">
-   <button id="logoutBtn" class="quiet-button">Déconnexion</button>
-   <button id="adminClose" class="icon-button">×</button>
-  </div>
- </div>
-
- <div class="admin-content">
-  <section class="upload-card">
-   <h3>Ajouter un média</h3>
-
-   <form id="uploadForm">
-    <label>Fichier photo ou vidéo<input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required></label>
-
-    <div class="form-two">
-     <label>Titre<input id="mediaTitle" maxlength="180" required></label>
-     <label>Catégorie<input id="mediaCategory" maxlength="80" placeholder="Études, famille…"></label>
-    </div>
-
-    <label>Description<textarea id="mediaDescription" rows="3" maxlength="2000"></textarea></label>
-
-    <div class="form-two">
-     <label>Lieu<input id="mediaLocation" maxlength="160"></label>
-     <label>Date de prise de vue<input id="takenAt" type="date"></label>
-    </div>
-
-    <label>Texte alternatif<input id="mediaAlt" maxlength="250" placeholder="Décris précisément l'image"></label>
-    <label class="check-row"><input id="featured" type="checkbox"> Mettre en vedette</label>
-    <button class="primary-button">Téléverser et publier</button>
-    <p id="uploadMessage" class="form-message"></p>
-   </form>
-  </section>
-
-  <section class="manage-card">
-   <div class="manage-heading">
-    <h3>Médias publiés</h3>
-    <button id="refreshBtn" class="quiet-button">Actualiser ↻</button>
-   </div>
-   <div id="adminItems" class="admin-items">
-    <p class="muted">Chargement…</p>
-   </div>
-  </section>
- </div>
-</div>
-
-<div id="viewer" class="viewer" hidden>
- <button id="viewerClose" class="viewer-close">×</button>
- <div id="viewerContent"></div>
- <div id="viewerCaption"></div>
-</div>
-
-<div id="toast" class="toast" role="status"></div>
-
-</body>
-   </html>
- 
+   } else if (clickCount === 3) {
+    previousSong();
+   } e
